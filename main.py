@@ -49,7 +49,12 @@ def main():
                 print("Game_over!")
                 sys.exit()
                 
-
+        for _asteroid in asteroids:
+            for shot in shots:
+                if _asteroid.collides_with(shot):
+                    log_event("asteroid_shot")
+                    _asteroid.kill()
+                    shot.kill()
  
         pygame.display.flip()
         dt = clock.tick(60) / 1000 # clock.tick > miliseconds

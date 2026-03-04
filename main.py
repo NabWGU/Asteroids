@@ -43,17 +43,17 @@ def main():
         for playerFrame in drawable:
             playerFrame.draw(screen)
         
-        for _asteroid in asteroids:
-            if _asteroid.collides_with(player):
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
                 log_event("player_hit")
                 print("Game_over!")
                 sys.exit()
                 
-        for _asteroid in asteroids:
+        for asteroid in asteroids:
             for shot in shots:
-                if _asteroid.collides_with(shot):
+                if asteroid.collides_with(shot):
                     log_event("asteroid_shot")
-                    _asteroid.kill()
+                    asteroid.split()
                     shot.kill()
  
         pygame.display.flip()
